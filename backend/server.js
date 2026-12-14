@@ -4,6 +4,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import User from "./models/User.js";
+import documentRoutes from "./routes/documentRoutes.js";
 
 dotenv.config();
 
@@ -19,8 +20,8 @@ app.use(express.json());
 // Route de test
 app.get("/", (req, res) => { res.send("AI Learning Assistant API is running"); });
 
-// Routes d'authentification
 app.use("/api/auth", authRoutes);
+app.use("/api/documents", documentRoutes);
 
 // Gestion des erreurs
 app.use((err, req, res, next) => {
